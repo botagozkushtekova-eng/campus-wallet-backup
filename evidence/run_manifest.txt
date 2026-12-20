@@ -97,3 +97,64 @@ the tested workload.
 
 The highest measured throughput was achieved with
 5 concurrent clients at 5.27 requests per second.
+FINAL EXPERIMENT UPDATE
+Date: 2026-12-20
+Student: Kushtekova Botagoz
+Student ID: s23070225
+RUN_ID: CWFB-Botagoz-RUN01
+
+B5 - Worker Crash and Recovery
+Lease duration: 15 seconds
+Artificial worker delay: 60 seconds
+Initial worker: worker-1
+Initial job status: RUNNING
+Initial attempts: 1
+Failure method: SIGKILL
+Recovery worker: worker-2
+Final job status: VERIFIED
+Final attempts: 2
+Final file status: BACKED_UP
+Backup checksum comparison: PASS
+Byte-by-byte comparison: PASS
+Final verified backup jobs: 228
+Worker configuration restored: PASS
+Result: PASS
+
+B8 - Redeployment and Persistence
+Accounts before and after: 19
+Total balance before and after: 5530.00
+Verified backup jobs: 228
+Containers recreated: 7 of 7
+Unchanged container IDs: 0
+Named persistent volumes preserved: 4
+Receipt checksum comparison: PASS
+Receipt byte-by-byte comparison: PASS
+Evidence commit: 83383be
+Result: PASS
+
+B9 - Concurrent Load Testing
+Requests per experiment: 50
+Transfer amount: 1.00
+
+Clients | RPS  | Median ms | P95 ms  | Errors
+1       | 1.57 | 570.85    | 1134.36 | 0
+5       | 5.27 | 863.04    | 1399.12 | 0
+10      | 3.40 | 2213.86   | 5896.00 | 0
+
+Successful requests: 150
+Final total balance: 5530.00
+Ledger reconciliation discrepancies: 0
+Negative account balances: 0
+
+Limitations:
+All services run on a single physical host.
+B5 recovery worker was manually restarted.
+Expired job reclamation was automatic.
+B8 integrity was verified for one selected receipt.
+B9 used one measured run per concurrency level.
+The performance bottleneck was not isolated.
+
+Final release commit:
+Resolve the Git tag final-release.
+
+Detailed evidence is available in the evidence directory.
