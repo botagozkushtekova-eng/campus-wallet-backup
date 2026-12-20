@@ -1,0 +1,100 @@
+api-1  |   File "/usr/local/lib/python3.12/site-packages/anyio/_backends/_asyncio.py", line 1124, in run
+api-1  |     result = context.run(func, *args)
+api-1  |              ^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/service/app/main.py", line 124, in create_account
+api-1  |     with connect() as conn, conn.cursor() as cur:
+api-1  |          ^^^^^^^^^
+api-1  |   File "/service/app/db.py", line 7, in connect
+api-1  |     return psycopg.connect(settings.database_url, row_factory=dict_row)
+api-1  |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+api-1  |   File "/usr/local/lib/python3.12/site-packages/psycopg/connection.py", line 118, in connect
+api-1  |     raise last_ex.with_traceback(None)
+api-1  | psycopg.OperationalError: connection failed: connection to server at "172.19.0.5", port 5433 failed: server closed the connection unexpectedly
+api-1  | 	This probably means the server terminated abnormally
+api-1  | 	before or while processing the request.
+api-1  | INFO:     127.0.0.1:58576 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:43352 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.1:43776 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:57422 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:57576 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:57578 - "GET /dashboard/metrics HTTP/1.1" 401 Unauthorized
+api-1  | INFO:     127.0.0.1:57594 - "GET /dashboard/metrics HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:53190 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56832 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.1:49486 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56592 - "POST /accounts HTTP/1.1" 201 Created
+api-1  | INFO:     127.0.0.1:56594 - "POST /accounts HTTP/1.1" 201 Created
+api-1  | INFO:     127.0.0.1:56608 - "POST /transfers HTTP/1.1" 422 Unprocessable Entity
+api-1  | INFO:     127.0.0.1:56622 - "POST /transfers HTTP/1.1" 422 Unprocessable Entity
+api-1  | INFO:     127.0.0.1:56638 - "POST /transfers HTTP/1.1" 422 Unprocessable Entity
+api-1  | INFO:     127.0.0.1:56654 - "POST /transfers HTTP/1.1" 422 Unprocessable Entity
+api-1  | INFO:     127.0.0.1:56658 - "POST /transfers HTTP/1.1" 422 Unprocessable Entity
+api-1  | INFO:     127.0.0.1:56668 - "POST /transfers HTTP/1.1" 422 Unprocessable Entity
+api-1  | INFO:     127.0.0.1:56678 - "POST /transfers HTTP/1.1" 404 Not Found
+api-1  | INFO:     127.0.0.1:56682 - "GET /accounts HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56696 - "POST /transfers HTTP/1.1" 409 Conflict
+api-1  | INFO:     127.0.0.1:56712 - "GET /accounts HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56724 - "POST /accounts HTTP/1.1" 401 Unauthorized
+api-1  | INFO:     127.0.0.1:56740 - "POST /transfers HTTP/1.1" 401 Unauthorized
+api-1  | INFO:     127.0.0.1:56746 - "POST /files?owner_name=Unauthorized HTTP/1.1" 401 Unauthorized
+api-1  | INFO:     127.0.0.1:56760 - "POST /files?owner_name=EdgeTest HTTP/1.1" 422 Unprocessable Entity
+api-1  | INFO:     127.0.0.1:56768 - "POST /files?owner_name=EdgeTest HTTP/1.1" 413 Request Entity Too Large
+api-1  | INFO:     127.0.0.1:56784 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56784 - "POST /accounts HTTP/1.1" 201 Created
+api-1  | INFO:     127.0.0.1:56784 - "POST /accounts HTTP/1.1" 201 Created
+api-1  | INFO:     127.0.0.1:56784 - "POST /transfers HTTP/1.1" 201 Created
+api-1  | INFO:     127.0.0.1:56784 - "POST /transfers HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56784 - "POST /transfers HTTP/1.1" 201 Created
+api-1  | INFO:     127.0.0.1:56784 - "GET /ledger/a1d7c0e9-6870-44d5-93b3-fa8e68a78ff5 HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56784 - "POST /accounts HTTP/1.1" 201 Created
+api-1  | INFO:     127.0.0.1:56784 - "POST /transfers HTTP/1.1" 409 Conflict
+api-1  | INFO:     127.0.0.1:56784 - "POST /transfers HTTP/1.1" 201 Created
+api-1  | INFO:     127.0.0.1:56784 - "GET /files/4f0a6bf5-9370-408a-a74b-062f1c4dbc02 HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56784 - "GET /files/4f0a6bf5-9370-408a-a74b-062f1c4dbc02 HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56784 - "GET /files/4f0a6bf5-9370-408a-a74b-062f1c4dbc02 HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56784 - "GET /files/4f0a6bf5-9370-408a-a74b-062f1c4dbc02 HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56784 - "POST /files?owner_name=pytest HTTP/1.1" 201 Created
+api-1  | INFO:     127.0.0.1:56784 - "GET /files/018ca42f-7cc6-49cb-99ad-f1a4da3fd398 HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56784 - "GET /files/018ca42f-7cc6-49cb-99ad-f1a4da3fd398 HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56784 - "GET /files/018ca42f-7cc6-49cb-99ad-f1a4da3fd398 HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56784 - "POST /files/018ca42f-7cc6-49cb-99ad-f1a4da3fd398/restore HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56784 - "GET /files/018ca42f-7cc6-49cb-99ad-f1a4da3fd398/download/restored HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56784 - "POST /transfers HTTP/1.1" 201 Created
+api-1  | INFO:     127.0.0.1:56784 - "GET /accounts HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56784 - "POST /transfers HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56784 - "POST /transfers HTTP/1.1" 409 Conflict
+api-1  | INFO:     127.0.0.1:56784 - "POST /transfers HTTP/1.1" 409 Conflict
+api-1  | INFO:     127.0.0.1:56784 - "GET /accounts HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56784 - "GET /ledger/0f6a26c4-8146-42a3-bc2e-baaf1ae83ff5 HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:38182 - "GET /accounts HTTP/1.1" 401 Unauthorized
+api-1  | INFO:     127.0.0.1:38188 - "GET /files HTTP/1.1" 401 Unauthorized
+api-1  | INFO:     127.0.0.1:38196 - "GET /transfers/95917f8b-8c9a-43fb-a882-af82832ce936 HTTP/1.1" 401 Unauthorized
+api-1  | INFO:     127.0.0.1:38212 - "GET /ledger/95917f8b-8c9a-43fb-a882-af82832ce936 HTTP/1.1" 401 Unauthorized
+api-1  | INFO:     127.0.0.1:38216 - "GET /files/95917f8b-8c9a-43fb-a882-af82832ce936 HTTP/1.1" 401 Unauthorized
+api-1  | INFO:     127.0.0.1:38230 - "GET /files/95917f8b-8c9a-43fb-a882-af82832ce936/download/original HTTP/1.1" 401 Unauthorized
+api-1  | INFO:     127.0.0.1:38238 - "GET /accounts HTTP/1.1" 401 Unauthorized
+api-1  | INFO:     127.0.0.1:38248 - "GET /files HTTP/1.1" 401 Unauthorized
+api-1  | INFO:     127.0.0.1:38252 - "GET /transfers/95917f8b-8c9a-43fb-a882-af82832ce936 HTTP/1.1" 401 Unauthorized
+api-1  | INFO:     127.0.0.1:38260 - "GET /ledger/95917f8b-8c9a-43fb-a882-af82832ce936 HTTP/1.1" 401 Unauthorized
+api-1  | INFO:     127.0.0.1:38272 - "GET /files/95917f8b-8c9a-43fb-a882-af82832ce936 HTTP/1.1" 401 Unauthorized
+api-1  | INFO:     127.0.0.1:38288 - "GET /files/95917f8b-8c9a-43fb-a882-af82832ce936/download/original HTTP/1.1" 401 Unauthorized
+api-1  | INFO:     127.0.0.1:38302 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:38316 - "GET /accounts HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:38324 - "GET /files HTTP/1.1" 200 OK
+api-1  | INFO:     172.19.0.1:41358 - "GET /dashboard/metrics HTTP/1.1" 401 Unauthorized
+api-1  | INFO:     172.19.0.1:41366 - "GET /dashboard/metrics HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:37708 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:35018 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:35024 - "GET /dashboard/metrics HTTP/1.1" 401 Unauthorized
+api-1  | INFO:     127.0.0.1:35028 - "GET /dashboard/metrics HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:57788 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:55548 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:50942 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56824 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:59268 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:54486 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:55646 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:36688 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:56162 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:60392 - "GET /health HTTP/1.1" 200 OK
+api-1  | INFO:     127.0.0.1:39966 - "GET /health HTTP/1.1" 200 OK
