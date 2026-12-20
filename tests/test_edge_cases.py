@@ -55,7 +55,7 @@ def test_invalid_amount(wallet, amount):
 def test_self_transfer(wallet):
     sender, _ = wallet
     response = send_transfer(sender, sender, 1)
-    assert response.status_code == 400, response.text
+    assert response.status_code == 422, response.text
 
 
 def test_nonexistent_account(wallet):

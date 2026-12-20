@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /service
+plugins: anyio-4.16.0
+collecting ... collected 35 items
+
+tests/test_edge_cases.py::test_invalid_amount[0] PASSED                  [  2%]
+tests/test_edge_cases.py::test_invalid_amount[-1] PASSED                 [  5%]
+tests/test_edge_cases.py::test_invalid_amount[-100] PASSED               [  8%]
+tests/test_edge_cases.py::test_invalid_amount[0.001] PASSED              [ 11%]
+tests/test_edge_cases.py::test_invalid_amount[100001] PASSED             [ 14%]
+tests/test_edge_cases.py::test_self_transfer PASSED                      [ 17%]
+tests/test_edge_cases.py::test_nonexistent_account PASSED                [ 20%]
+tests/test_edge_cases.py::test_rejected_transfer_preserves_balances PASSED [ 22%]
+tests/test_edge_cases.py::test_unauthorized_write[/accounts] PASSED      [ 25%]
+tests/test_edge_cases.py::test_unauthorized_write[/transfers] PASSED     [ 28%]
+tests/test_edge_cases.py::test_unauthorized_write[/files] PASSED         [ 31%]
+tests/test_edge_cases.py::test_empty_file PASSED                         [ 34%]
+tests/test_edge_cases.py::test_oversized_file PASSED                     [ 37%]
+tests/test_integration.py::test_health PASSED                            [ 40%]
+tests/test_integration.py::test_wallet_transfer_and_idempotency PASSED   [ 42%]
+tests/test_integration.py::test_two_ledger_entries PASSED                [ 45%]
+tests/test_integration.py::test_insufficient_balance PASSED              [ 48%]
+tests/test_integration.py::test_receipt_is_backed_up PASSED              [ 51%]
+tests/test_integration.py::test_upload_backup_loss_and_restore PASSED    [ 54%]
+tests/test_integration.py::test_idempotency_conflicting_payload PASSED   [ 57%]
+tests/test_security.py::test_missing_token[/accounts] PASSED             [ 60%]
+tests/test_security.py::test_missing_token[/files] PASSED                [ 62%]
+tests/test_security.py::test_missing_token[/transfers/3d7731bf-e4e8-4e27-843e-fc7470275ad2] PASSED [ 65%]
+tests/test_security.py::test_missing_token[/ledger/3d7731bf-e4e8-4e27-843e-fc7470275ad2] PASSED [ 68%]
+tests/test_security.py::test_missing_token[/files/3d7731bf-e4e8-4e27-843e-fc7470275ad2] PASSED [ 71%]
+tests/test_security.py::test_missing_token[/files/3d7731bf-e4e8-4e27-843e-fc7470275ad2/download/original] PASSED [ 74%]
+tests/test_security.py::test_invalid_token[/accounts] PASSED             [ 77%]
+tests/test_security.py::test_invalid_token[/files] PASSED                [ 80%]
+tests/test_security.py::test_invalid_token[/transfers/3d7731bf-e4e8-4e27-843e-fc7470275ad2] PASSED [ 82%]
+tests/test_security.py::test_invalid_token[/ledger/3d7731bf-e4e8-4e27-843e-fc7470275ad2] PASSED [ 85%]
+tests/test_security.py::test_invalid_token[/files/3d7731bf-e4e8-4e27-843e-fc7470275ad2] PASSED [ 88%]
+tests/test_security.py::test_invalid_token[/files/3d7731bf-e4e8-4e27-843e-fc7470275ad2/download/original] PASSED [ 91%]
+tests/test_security.py::test_public_health PASSED                        [ 94%]
+tests/test_security.py::test_authorized_accounts PASSED                  [ 97%]
+tests/test_security.py::test_authorized_files PASSED                     [100%]
+
+=============================== warnings summary ===============================
+tests/test_integration.py::test_upload_backup_loss_and_restore
+tests/test_integration.py::test_upload_backup_loss_and_restore
+  /usr/local/lib/python3.12/site-packages/botocore/auth.py:422: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    datetime_now = datetime.datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 35 passed, 2 warnings in 8.04s ========================
