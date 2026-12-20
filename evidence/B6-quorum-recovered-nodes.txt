@@ -1,0 +1,7 @@
+ host | port | num_connections | node_type | cloud  |   region    | zone  | public_ip |               uuid               |            universe_uuid             
+------+------+-----------------+-----------+--------+-------------+-------+-----------+----------------------------------+--------------------------------------
+ yb2  | 5433 |               0 | primary   | cloud1 | datacenter1 | rack1 | yb2       | 63a2464511534f47a355265bd4ca9930 | 86ad130e-ef2f-410d-ad95-6f8a690dbaab
+ yb1  | 5433 |               0 | primary   | cloud1 | datacenter1 | rack1 | yb1       | cba51296200f4532b35da23f4a32d427 | 86ad130e-ef2f-410d-ad95-6f8a690dbaab
+ yb3  | 5433 |               0 | primary   | cloud1 | datacenter1 | rack1 | yb3       | d6b9aee42060455c85943610c800b405 | 86ad130e-ef2f-410d-ad95-6f8a690dbaab
+(3 rows)
+

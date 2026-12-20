@@ -1,0 +1,17 @@
+B3 - CONCURRENT OVERDRAFT EXPERIMENT
+RUN_ID: CWFB-Botagoz-RUN01
+Request 1: HTTP 409
+{"detail":"Insufficient balance"}
+Request 2: HTTP 201
+{"transfer_id":"610b7315-0820-45ac-92c0-622aa0e94e9b","run_id":"CWFB-Botagoz-RUN01","idempotency_key":"40be4e3d-cf77-4e5f-a2e9-61525a3df9d4","from_account":"f10a5e7f-fbf7-463c-9c17-1ec47cddcb4f","to_account":"ec507848-718d-4133-a0e1-f490c83a52f2","amount":"80.00","status":"RECEIPT_PENDING","receipt":{"file_id":"01ccb74f-bde1-4233-9959-a4d267708fe1","run_id":"CWFB-Botagoz-RUN01","owner_name":"wallet-service","original_name":"receipt-610b7315-0820-45ac-92c0-622aa0e94e9b.json","file_kind":"RECEIPT","transfer_id":"610b7315-0820-45ac-92c0-622aa0e94e9b","sha256":null,"size_bytes":null,"status":"PENDING"}}
+PASS: Idempotent replay returned same transfer
+Sender balance: 20.00
+Receiver 1: 0.00
+Receiver 2: 80.00
+Combined balance: 100.00
+Ledger: [{'entry_id': 'e34e7b70-2e16-470d-a24c-ac8786be2073', 'account_id': 'ec507848-718d-4133-a0e1-f490c83a52f2', 'direction': 'CREDIT', 'amount': '80.00'}, {'entry_id': '74f681d0-aa04-4714-9a01-0942385cf13d', 'account_id': 'f10a5e7f-fbf7-463c-9c17-1ec47cddcb4f', 'direction': 'DEBIT', 'amount': '80.00'}]
+PASS: Exactly one successful transfer
+PASS: No overdraft
+PASS: Total balance preserved
+PASS: Two matching ledger entries
+B3 EXPERIMENT PASSED

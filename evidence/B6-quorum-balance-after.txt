@@ -1,0 +1,9 @@
+ accounts | total_balance 
+----------+---------------
+       48 |      11480.00
+(1 row)
+
+ account_id | owner_name | balance 
+------------+------------+---------
+(0 rows)
+
