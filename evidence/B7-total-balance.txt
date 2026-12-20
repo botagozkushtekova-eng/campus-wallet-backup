@@ -1,0 +1,5 @@
+       run_id       | total_balance 
+--------------------+---------------
+ CWFB-Botagoz-RUN01 |       1300.00
+(1 row)
+

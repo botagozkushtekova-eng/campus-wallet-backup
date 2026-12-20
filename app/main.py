@@ -6,6 +6,7 @@ from decimal import Decimal
 
 import psycopg
 from fastapi import FastAPI, File, Header, HTTPException, UploadFile
+from fastapi import Response
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
@@ -170,6 +171,7 @@ def list_accounts():
 @app.post("/transfers", status_code=201)
 def transfer(
     body: TransferIn,
+    response: Response, 
     idempotency_key: str = Header(alias="Idempotency-Key"),
     x_admin_token: str | None = Header(default=None),
 ):
@@ -201,6 +203,7 @@ def transfer(
                 "SELECT * FROM files WHERE transfer_id=%s",
                 (existing["transfer_id"],)
             )
+            response.status_code = 200
 
             return public_transfer(
                 existing,
@@ -329,6 +332,8 @@ def transfer(
                 "SELECT * FROM files WHERE transfer_id=%s",
                 (existing["transfer_id"],)
             )
+
+            response.status_code = 200
 
             return public_transfer(
                 existing,
