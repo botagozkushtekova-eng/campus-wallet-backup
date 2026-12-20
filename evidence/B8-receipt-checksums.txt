@@ -1,1 +1,2 @@
-PASS: Receipt is identical before and after container recreation
+1b2d78eb01bd16cbadcc28dc936ee967b025df6d99655343580143163608696c  /tmp/B8-receipt-before.json
+1b2d78eb01bd16cbadcc28dc936ee967b025df6d99655343580143163608696c  /tmp/B8-receipt-after.json

@@ -1,1 +1,7 @@
-PASS: Receipt is identical before and after container recreation
+/campus-wallet-backup-api-1
+/campus-wallet-backup-backup-worker-1-1
+/campus-wallet-backup-backup-worker-2-1
+/campus-wallet-backup-minio-1 volume:campus-wallet-backup_minio-data:/data
+/campus-wallet-backup-yb1-1 volume:ed0d6c0f30622f1f60e5eda54319145d3953a0103098efc7168d3501e7bb03cd:/mnt/disk0 volume:9a8f7ef5a98b9d4f1ebdb7934100bea879786e07d2d5fae9409a96a0d404daa6:/mnt/disk1 volume:campus-wallet-backup_yb1-data:/home/yugabyte/yb_data
+/campus-wallet-backup-yb2-1 volume:campus-wallet-backup_yb2-data:/home/yugabyte/yb_data volume:dfdfde73744b53d92627f665b84989bc182b34550022ddc729b60a8fc47c2574:/mnt/disk1 volume:1bba87da7dfb51c94fe5c8761dbbfeeb58c70c0c3ef21a7a7fc09efb35b1153e:/mnt/disk0
+/campus-wallet-backup-yb3-1 volume:campus-wallet-backup_yb3-data:/home/yugabyte/yb_data volume:30b0438bc7257ff80ff353c40da85938056dea7efa871e6b04603253b60c6755:/mnt/disk0 volume:433556cb52dcea96073b91209d9b8f6bcccdb70cf683b549c9aca0a61547085a:/mnt/disk1

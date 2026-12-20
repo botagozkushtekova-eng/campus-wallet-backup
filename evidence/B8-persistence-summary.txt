@@ -1,0 +1,53 @@
+B8 - Redeployment and Persistent Storage Verification
+
+Student: Kushtekova Botagoz
+RUN_ID: CWFB-Botagoz-RUN01
+Date: 2026-12-20
+
+Objective:
+Verify data persistence after redeployment and
+full container recreation.
+
+Database results:
+                       Before   Redeployed   Recreated
+Accounts               19       19           19
+Total balance          5530.00  5530.00      5530.00
+Verified backup jobs   228      228          228
+
+Container verification:
+Previous containers: 7
+New containers: 7
+Unchanged container IDs: 0
+Persistent named volumes preserved: 4
+
+Receipt file ID:
+ddc4753e-29bd-411c-8264-f2b4f2131187
+
+SHA-256 before and after:
+1b2d78eb01bd16cbadcc28dc936ee967b025df6d99655343580143163608696c
+
+Byte-by-byte comparison: PASS
+
+Observations:
+Temporary API connection failure during startup.
+Initial receipt ID was incorrect and returned HTTP 404.
+The receipt ID was corrected successfully.
+
+Limitations:
+Single physical host.
+One receipt selected for integrity verification.
+
+Conclusion:
+Database balances, backup job counts and receipt
+integrity were preserved after container recreation.
+
+RESULT: PASS
+
+
+
+
+                        
+
+
+
+
