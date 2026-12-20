@@ -1,0 +1,6 @@
+         owner_name          | balance 
+-----------------------------+---------
+ Botagoz-CWFB-Botagoz-RUN01  |  775.00
+ Receiver-CWFB-Botagoz-RUN01 |  325.00
+(2 rows)
+
