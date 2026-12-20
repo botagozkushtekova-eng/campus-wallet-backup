@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /service
+plugins: anyio-4.16.0
+collecting ... collected 13 items
+
+tests/test_edge_cases.py::test_invalid_amount[0] PASSED                  [  7%]
+tests/test_edge_cases.py::test_invalid_amount[-1] PASSED                 [ 15%]
+tests/test_edge_cases.py::test_invalid_amount[-100] PASSED               [ 23%]
+tests/test_edge_cases.py::test_invalid_amount[0.001] PASSED              [ 30%]
+tests/test_edge_cases.py::test_invalid_amount[100001] PASSED             [ 38%]
+tests/test_edge_cases.py::test_self_transfer FAILED                      [ 46%]
+tests/test_edge_cases.py::test_nonexistent_account PASSED                [ 53%]
+tests/test_edge_cases.py::test_rejected_transfer_preserves_balances PASSED [ 61%]
+tests/test_edge_cases.py::test_unauthorized_write[/accounts] PASSED      [ 69%]
+tests/test_edge_cases.py::test_unauthorized_write[/transfers] PASSED     [ 76%]
+tests/test_edge_cases.py::test_unauthorized_write[/files] PASSED         [ 84%]
+tests/test_edge_cases.py::test_empty_file PASSED                         [ 92%]
+tests/test_edge_cases.py::test_oversized_file PASSED                     [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_self_transfer ______________________________
+
+wallet = ['9889c74a-5156-4169-a6f9-3c34af103840', 'df4bc170-5041-4205-ac4e-33f38c519458']
+
+    def test_self_transfer(wallet):
+        sender, _ = wallet
+        response = send_transfer(sender, sender, 1)
+>       assert response.status_code == 400, response.text
+E       AssertionError: {"detail":"Sender and receiver must be different"}
+E       assert 422 == 400
+E        +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+
+tests/test_edge_cases.py:58: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_edge_cases.py::test_self_transfer - AssertionError: {"detai...
+========================= 1 failed, 12 passed in 2.09s =========================

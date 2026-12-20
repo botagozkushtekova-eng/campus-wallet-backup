@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Wallet Operations Center</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  background: #0b1120;
+  color: #e2e8f0;
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  padding: 32px;
+}
+main { max-width: 1200px; margin: auto; }
+h1 { margin-bottom: 4px; }
+.subtitle { color: #94a3b8; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.card {
+  background: #172033;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 22px;
+}
+.label { color: #94a3b8; font-size: 14px; }
+.value {
+  font-size: 32px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+.green { color: #4ade80; }
+.red { color: #f87171; }
+input, button {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background: #1e293b;
+  color: white;
+}
+button {
+  background: #2563eb;
+  cursor: pointer;
+}
+.track {
+  background: #334155;
+  height: 14px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+#bar {
+  background: #22c55e;
+  height: 100%;
+  width: 0;
+  transition: width .5s;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+td, th {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #334155;
+}
+th { color: #94a3b8; }
+.panel { margin-bottom: 20px; overflow: auto; }
+#status { margin: 15px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>Campus Wallet</h1>
+<p class="subtitle">Operations &amp; Recovery Center</p>
+
+<input id="token" type="password"
+placeholder="Admin token" autocomplete="off">
+<button onclick="connect()">Connect</button>
+<p id="status">Not connected</p>
+<p id="run" class="subtitle"></p>
+
+<div class="grid">
+  <div class="card">
+    <div class="label">Total balance</div>
+    <div class="value" id="balance">—</div>
+  </div>
+  <div class="card">
+    <div class="label">Accounts</div>
+    <div class="value" id="accounts">—</div>
+  </div>
+  <div class="card">
+    <div class="label">Transfers</div>
+    <div class="value" id="transfers">—</div>
+  </div>
+  <div class="card">
+    <div class="label">Verified backups</div>
+    <div class="value green" id="verified">—</div>
+  </div>
+  <div class="card">
+    <div class="label">Negative balances</div>
+    <div class="value" id="negative">—</div>
+  </div>
+</div>
+
+<div class="card panel">
+  <h2>Backup recovery status</h2>
+  <div class="value" id="percent">—</div>
+  <div class="track"><div id="bar"></div></div>
+  <p id="jobs"></p>
+</div>
+
+<div class="card panel">
+  <h2>Recent receipts and files</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>File</th>
+        <th>Type</th>
+        <th>Status</th>
+        <th>Created</th>
+      </tr>
+    </thead>
+    <tbody id="files"></tbody>
+  </table>
+</div>
+
+<p class="subtitle" id="updated"></p>
+</main>
+
+<script>
+let timer;
+let token = "";
+let busy = false;
+
+const el = id => document.getElementById(id);
+
+function show(id, value) {
+  el(id).textContent = value;
+}
+
+async function refresh() {
+  if (busy) return;
+  busy = true;
+
+  try {
+    const health = await fetch("/health");
+    const response = await fetch("/dashboard/metrics", {
+      headers: {"X-Admin-Token": token},
+      cache: "no-store"
+    });
+
+    if (!health.ok || !response.ok) {
+      throw new Error("Health or authorization check failed");
+    }
+
+    const data = await response.json();
+    const healthData = await health.json();
+
+    if (healthData.run_id !== data.run_id) {
+      throw new Error("RUN_ID mismatch");
+    }
+
+    show("status", "● SYSTEM ONLINE");
+    el("status").className = "green";
+    show("run", "RUN_ID: " + data.run_id);
+    show("balance", data.total_balance);
+    show("accounts", data.accounts);
+    show("transfers", data.transfers);
+    show("negative", data.negative_balances);
+
+    el("negative").className =
+      "value " + (data.negative_balances === 0
+      ? "green" : "red");
+
+    const jobs = data.jobs;
+    const verified = jobs.VERIFIED || 0;
+    const total = Object.values(jobs)
+      .reduce((a,b) => a+b, 0);
+
+    const percentage = total
+      ? verified / total * 100 : 0;
+
+    show("verified", verified);
+    show("percent", percentage.toFixed(1) + "%");
+    el("bar").style.width = percentage + "%";
+
+    show("jobs",
+      "Verified: " + verified +
+      " | Pending: " + (jobs.PENDING || 0) +
+      " | Running: " + (jobs.RUNNING || 0) +
+      " | Failed: " + (jobs.FAILED || 0)
+    );
+
+    el("files").replaceChildren();
+
+    for (const file of data.recent_files) {
+      const row = document.createElement("tr");
+
+      for (const value of [
+        file.original_name,
+        file.file_kind,
+        file.status,
+        file.created_at
+      ]) {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+      }
+
+      el("files").appendChild(row);
+    }
+
+    show("updated", "Last updated: " +
+      new Date().toLocaleTimeString());
+
+  } catch (error) {
+    show("status", "● OFFLINE / UNAUTHORIZED — data may be stale");
+    el("status").className = "red";
+  } finally {
+    busy = false;
+  }
+}
+
+function connect() {
+  token = el("token").value;
+  el("token").value = "";
+  clearInterval(timer);
+  refresh();
+  timer = setInterval(refresh, 5000);
+}
+</script>
+</body>
+</html>

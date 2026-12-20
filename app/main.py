@@ -657,3 +657,73 @@ def restore_file(
         "restored_key": restored_key,
         "sha256": row["sha256"],
     }
+
+
+@app.get("/dashboard/metrics")
+def dashboard_metrics(
+    x_admin_token: str | None = Header(default=None)
+):
+    require_admin(x_admin_token)
+
+    with connect() as conn, conn.cursor() as cur:
+        cur.execute("""
+            SELECT COUNT(*) AS accounts,
+                   COALESCE(SUM(balance), 0) AS total_balance,
+                   COUNT(*) FILTER (
+                       WHERE balance < 0
+                   ) AS negative_balances
+            FROM accounts
+            WHERE run_id=%s
+        """, (settings.run_id,))
+
+        wallet = cur.fetchone()
+
+        cur.execute("""
+            SELECT j.status, COUNT(*) AS count
+            FROM backup_jobs j
+            JOIN files f ON f.file_id=j.file_id
+            WHERE f.run_id=%s
+            GROUP BY j.status
+        """, (settings.run_id,))
+
+        jobs = {
+            row["status"]: row["count"]
+            for row in cur.fetchall()
+        }
+
+        cur.execute("""
+            SELECT COUNT(*) AS count
+            FROM transfers
+            WHERE run_id=%s
+        """, (settings.run_id,))
+
+        transfers = cur.fetchone()["count"]
+
+        cur.execute("""
+            SELECT original_name, file_kind,
+                   status, created_at
+            FROM files
+            WHERE run_id=%s
+            ORDER BY created_at DESC
+            LIMIT 8
+        """, (settings.run_id,))
+
+        recent = cur.fetchall()
+
+    return {
+        "run_id": settings.run_id,
+        "accounts": wallet["accounts"],
+        "total_balance": str(wallet["total_balance"]),
+        "negative_balances": wallet["negative_balances"],
+        "transfers": transfers,
+        "jobs": jobs,
+        "recent_files": recent,
+    }
+
+
+from fastapi.responses import FileResponse
+
+
+@app.get("/dashboard", include_in_schema=False)
+def operations_dashboard():
+    return FileResponse("/service/dashboard/index.html")

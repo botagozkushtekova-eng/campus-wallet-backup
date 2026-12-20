@@ -24,7 +24,7 @@ def generate_one_receipt():
             "JOIN transfers t ON t.transfer_id=f.transfer_id "
             "WHERE f.original_key IS NULL "
             "AND f.run_id=%s "
-            "ORDER BY f.created_at LIMIT 1",
+            "ORDER BY f.created_at LIMIT 1 FOR UPDATE OF f SKIP LOCKED",
             (settings.run_id,),
         )
 
@@ -122,10 +122,11 @@ def claim_job():
     with connect() as conn, conn.cursor() as cur:
         cur.execute(
             "WITH candidate AS ("
-            " SELECT job_id FROM backup_jobs "
-            " WHERE status='PENDING' "
-            " OR (status='RUNNING' AND lease_until < now()) "
-            " ORDER BY created_at LIMIT 1"
+            " SELECT b.job_id FROM backup_jobs b "
+            " JOIN files f ON f.file_id=b.file_id "
+            " WHERE f.run_id=%s AND (b.status='PENDING' "
+            " OR (b.status='RUNNING' AND b.lease_until < now())) "
+            " ORDER BY b.created_at LIMIT 1 FOR UPDATE OF b SKIP LOCKED"
             ") "
             "UPDATE backup_jobs j "
             "SET status='RUNNING',"
@@ -139,6 +140,7 @@ def claim_job():
             "OR (j.status='RUNNING' AND j.lease_until<now())) "
             "RETURNING j.job_id,j.file_id,j.attempts",
             (
+                settings.run_id,
                 settings.worker_id,
                 settings.lease_seconds,
             ),
@@ -150,7 +152,7 @@ def claim_job():
         return row
 
 
-def fail_job(job_id, message):
+def fail_job(job_id, attempt, message):
     with connect() as conn, conn.cursor() as cur:
         cur.execute(
             "UPDATE backup_jobs "
@@ -163,11 +165,12 @@ def fail_job(job_id, message):
             "updated_at=now() "
             "WHERE job_id=%s "
             "AND worker_id=%s "
-            "AND status='RUNNING'",
+            "AND status='RUNNING' AND attempts=%s AND lease_until>now()",
             (
                 message[:1000],
                 job_id,
                 settings.worker_id,
+                attempt,
             ),
         )
 
@@ -240,10 +243,11 @@ def process_job(job):
                 "updated_at=now() "
                 "WHERE job_id=%s "
                 "AND worker_id=%s "
-                "AND status='RUNNING'",
+                "AND status='RUNNING' AND attempts=%s AND lease_until>now()",
                 (
                     job["job_id"],
                     settings.worker_id,
+                    job["attempts"],
                 ),
             )
 
@@ -280,6 +284,7 @@ def process_job(job):
     except Exception as exc:
         fail_job(
             job["job_id"],
+            job["attempts"],
             f"{type(exc).__name__}: {exc}"
         )
 

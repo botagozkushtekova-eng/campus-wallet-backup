@@ -1,0 +1,11 @@
+backup-worker-2-1  | 2026-12-20 10:57:09,907 INFO starting worker=worker-2 run=CWFB-Botagoz-RUN01
+backup-worker-2-1  | 2026-12-20 11:00:24,856 INFO receipt generated transfer=bee18292-27c6-4287-9c06-e4b369b9f766 sha256=e2b6522ba5f86253a5e8bba7149f9a41e31339722b4692dfea7435ef2217578d
+backup-worker-2-1  | 2026-12-20 11:00:25,905 INFO receipt generated transfer=f20e4edd-3451-430f-9342-e3ac8dbe9410 sha256=36045c7c18a08f0fcb64bfde1f0b5dbd8f0b04daae0ff7c94b4b1872177905ab
+backup-worker-2-1  | 2026-12-20 11:00:28,187 INFO backup verified file=d9920303-383e-469b-8f80-7ca4aab9f472 attempts=1
+backup-worker-2-1  | 2026-12-20 11:00:35,563 INFO backup verified file=6f966325-0ce8-4c9c-a656-c48c4d282214 attempts=1
+backup-worker-1-1  | 2026-12-20 10:57:09,914 INFO starting worker=worker-1 run=CWFB-Botagoz-RUN01
+backup-worker-1-1  | 2026-12-20 11:00:24,857 INFO receipt generated transfer=72c33582-0446-442e-ba1d-8fb63ff73c9a sha256=acc06aa9b88625d5f9962a64507631cd7928b7bd235dbf0222f8f6691b374d53
+backup-worker-1-1  | 2026-12-20 11:00:27,437 INFO backup verified file=5cf20a7a-391e-4706-ac72-fb902bc8cb92 attempts=1
+backup-worker-1-1  | 2026-12-20 11:00:28,972 INFO backup verified file=c133f35d-0e8b-4496-af27-7d8c6b3b7e4d attempts=1
+backup-worker-1-1  | 2026-12-20 11:00:30,824 INFO backup verified file=d6e325fd-06fd-4441-976f-9c5d3e418d21 attempts=1
+backup-worker-1-1  | 2026-12-20 11:00:34,794 INFO receipt generated transfer=610df40a-d67e-4374-9753-4408ef475261 sha256=640e15f4245b54a5dcc1ed8ce0283968005245a8323bc0729d7625a165bd6139

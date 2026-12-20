@@ -1,0 +1,1 @@
+2240b8a92811cff54137749fea272e3a6e5bbb9c7a527e9bdb4bb653323ba954  /tmp/fencing-test.txt

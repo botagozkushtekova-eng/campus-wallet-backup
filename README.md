@@ -305,3 +305,62 @@ the tested workload.
 The project provides a local experimental platform
 for evaluating distributed wallet services and
 backup and recovery mechanisms.
+
+## Extended System Enhancements
+
+The excellence-upgrade branch extends the original
+Campus Wallet implementation with:
+
+- Conflicting idempotency request detection.
+- Authorization for sensitive API endpoints.
+- Improved distributed worker coordination.
+- Attempt-based lease completion guards.
+- Extended financial and security tests.
+- Automated system integrity auditing.
+- Live operations dashboard.
+
+### Operations Dashboard
+
+Open http://localhost:8000/dashboard in a browser.
+
+Enter the administrator token from the local .env file.
+The dashboard retrieves current system metrics every
+five seconds.
+
+Sensitive API read and write operations require
+the X-Admin-Token header. The health endpoint remains
+public.
+
+### Automated Release Validation
+
+Run:
+
+    ./scripts/validate_release.sh
+
+### System Integrity Auditor
+
+Run:
+
+    docker compose exec -T api python scripts/verify_system.py
+
+### Additional Documentation
+
+- docs/ARCHITECTURE.md
+- docs/SECURITY.md
+- docs/DEMO_GUIDE.md
+
+### Experimental Reproducibility
+
+The original B1-B9 evidence describes the original
+verified implementation. Additional experiments
+are stored in evidence/EXTRA-* files.
+
+Historical benchmark results must not be interpreted
+as measurements of the upgraded implementation.
+
+### Deployment Limitations
+
+This project is designed for a local educational
+environment. It does not provide protection against
+complete physical host failure or production-grade
+identity and access management.

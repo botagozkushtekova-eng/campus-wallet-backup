@@ -1,0 +1,9 @@
+backup-worker-1-1  | 2026-12-20 11:02:51,642 INFO starting worker=worker-1 run=CWFB-Botagoz-RUN01
+backup-worker-1-1  | 2026-12-20 11:06:08,616 WARNING completion ignored because another worker owns job=2998446f-458f-4ed8-ac71-b29b88b1d1e3
+backup-worker-2-1  | 2026-12-20 10:57:09,907 INFO starting worker=worker-2 run=CWFB-Botagoz-RUN01
+backup-worker-2-1  | 2026-12-20 11:00:24,856 INFO receipt generated transfer=bee18292-27c6-4287-9c06-e4b369b9f766 sha256=e2b6522ba5f86253a5e8bba7149f9a41e31339722b4692dfea7435ef2217578d
+backup-worker-2-1  | 2026-12-20 11:00:25,905 INFO receipt generated transfer=f20e4edd-3451-430f-9342-e3ac8dbe9410 sha256=36045c7c18a08f0fcb64bfde1f0b5dbd8f0b04daae0ff7c94b4b1872177905ab
+backup-worker-2-1  | 2026-12-20 11:00:28,187 INFO backup verified file=d9920303-383e-469b-8f80-7ca4aab9f472 attempts=1
+backup-worker-2-1  | 2026-12-20 11:00:35,563 INFO backup verified file=6f966325-0ce8-4c9c-a656-c48c4d282214 attempts=1
+backup-worker-2-1  | 2026-12-20 11:05:13,408 INFO starting worker=worker-2 run=CWFB-Botagoz-RUN01
+backup-worker-2-1  | 2026-12-20 11:05:23,851 INFO backup verified file=bdfb2833-8ffb-46c5-9c99-5015ff6b0a74 attempts=2
