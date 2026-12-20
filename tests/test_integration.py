@@ -248,3 +248,31 @@ def test_upload_backup_loss_and_restore():
         ).hexdigest()
         == response.json()["sha256"]
     )
+def test_idempotency_conflicting_payload(wallet):
+    sender, receiver = wallet
+    key = f"conflict-{uuid.uuid4()}"
+
+    first = transfer(sender, receiver, 2, key)
+    assert first.status_code == 201, first.text
+
+    before = client.get("/accounts").json()
+
+    replay = transfer(sender, receiver, 2, key)
+    assert replay.status_code == 200
+    assert replay.json()["transfer_id"] == first.json()["transfer_id"]
+
+    conflict = transfer(sender, receiver, 3, key)
+    assert conflict.status_code == 409, conflict.text
+
+    reversed_transfer = transfer(receiver, sender, 2, key)
+    assert reversed_transfer.status_code == 409
+
+    after = client.get("/accounts").json()
+
+    assert before == after
+
+    entries = client.get(
+        f"/ledger/{first.json()['transfer_id']}"
+    ).json()
+
+    assert len(entries) == 2

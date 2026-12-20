@@ -203,6 +203,16 @@ def transfer(
                 "SELECT * FROM files WHERE transfer_id=%s",
                 (existing["transfer_id"],)
             )
+            if (
+                existing['from_account'] != body.from_account
+                or existing['to_account'] != body.to_account
+                or existing['amount'] != body.amount
+            ):
+                raise HTTPException(
+                    status_code=409,
+                    detail='Idempotency key already used with different transfer data'
+                )
+
             response.status_code = 200
 
             return public_transfer(
@@ -332,6 +342,16 @@ def transfer(
                 "SELECT * FROM files WHERE transfer_id=%s",
                 (existing["transfer_id"],)
             )
+
+            if (
+                existing['from_account'] != body.from_account
+                or existing['to_account'] != body.to_account
+                or existing['amount'] != body.amount
+            ):
+                raise HTTPException(
+                    status_code=409,
+                    detail='Idempotency key already used with different transfer data'
+                )
 
             response.status_code = 200
 
