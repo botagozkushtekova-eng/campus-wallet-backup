@@ -1,0 +1,1 @@
+PASS: Receipt is identical before and after container recreation
