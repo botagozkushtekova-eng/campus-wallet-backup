@@ -199,3 +199,39 @@ git rev-parse 'final^{commit}'
 
 The final-release tag preserves the original
 verified implementation before the upgrades.
+
+=== FINAL RAFT LEADER ELECTION VERIFICATION ===
+Date: 2026-12-20
+RUN_ID: CWFB-Botagoz-RUN01
+Replication factor: 3
+Original accounts tablet leader: yb2
+Replacement accounts tablet leader: yb1
+Replacement leader observed: 13:29:29 UTC
+Observation time from experiment start: 17 seconds
+Single-node outage concurrent transfer experiment: PASS
+Successful transfer: HTTP 201
+Overdraft rejection: HTTP 409
+Idempotent replay: PASS
+Combined test balance preserved: 100.00
+Temporary unhealthy API container status observed
+All three database nodes recovered
+Post-recovery API health: HTTP 200
+Post-recovery integrity audit: 12/12 PASS
+Accounts: 69
+Total balance: 15220.00
+Verified backup jobs: 270
+Negative balances: 0
+Double-entry inconsistencies: 0
+Duplicate idempotency keys: 0
+Receipt completeness violations: 0
+Sample backup checksum verification: 5/5 PASS
+
+Evidence:
+B6-election-before.txt
+B6-election-experiment.txt
+B6-election-recovery-audit.txt
+
+Limitations:
+Concurrent transfers were tested after leader failure.
+Continuous workload spanning the failure was not established
+by this experiment.
