@@ -16,7 +16,8 @@ HEADERS = {"X-Admin-Token": TOKEN}
 
 client = httpx.Client(
     base_url=BASE,
-    timeout=30
+    timeout=30,
+    headers=HEADERS
 )
 
 s3 = boto3.client(

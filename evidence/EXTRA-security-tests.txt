@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /service
+plugins: anyio-4.16.0
+collecting ... collected 15 items
+
+tests/test_security.py::test_missing_token[/accounts] PASSED             [  6%]
+tests/test_security.py::test_missing_token[/files] PASSED                [ 13%]
+tests/test_security.py::test_missing_token[/transfers/a9ceb7e3-de9e-4ef5-af2e-901248e7fdb9] PASSED [ 20%]
+tests/test_security.py::test_missing_token[/ledger/a9ceb7e3-de9e-4ef5-af2e-901248e7fdb9] PASSED [ 26%]
+tests/test_security.py::test_missing_token[/files/a9ceb7e3-de9e-4ef5-af2e-901248e7fdb9] PASSED [ 33%]
+tests/test_security.py::test_missing_token[/files/a9ceb7e3-de9e-4ef5-af2e-901248e7fdb9/download/original] PASSED [ 40%]
+tests/test_security.py::test_invalid_token[/accounts] PASSED             [ 46%]
+tests/test_security.py::test_invalid_token[/files] PASSED                [ 53%]
+tests/test_security.py::test_invalid_token[/transfers/a9ceb7e3-de9e-4ef5-af2e-901248e7fdb9] PASSED [ 60%]
+tests/test_security.py::test_invalid_token[/ledger/a9ceb7e3-de9e-4ef5-af2e-901248e7fdb9] PASSED [ 66%]
+tests/test_security.py::test_invalid_token[/files/a9ceb7e3-de9e-4ef5-af2e-901248e7fdb9] PASSED [ 73%]
+tests/test_security.py::test_invalid_token[/files/a9ceb7e3-de9e-4ef5-af2e-901248e7fdb9/download/original] PASSED [ 80%]
+tests/test_security.py::test_public_health PASSED                        [ 86%]
+tests/test_security.py::test_authorized_accounts PASSED                  [ 93%]
+tests/test_security.py::test_authorized_files PASSED                     [100%]
+
+============================== 15 passed in 2.24s ==============================

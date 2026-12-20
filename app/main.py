@@ -150,7 +150,8 @@ def create_account(
 
 
 @app.get("/accounts")
-def list_accounts():
+def list_accounts(x_admin_token: str | None = Header(default=None)):
+    require_admin(x_admin_token)
     with connect() as conn, conn.cursor() as cur:
         cur.execute(
             "SELECT * FROM accounts "
@@ -364,12 +365,14 @@ def transfer(
 
 
 @app.get("/transfers/{transfer_id}")
-def read_transfer(transfer_id: uuid.UUID):
+def read_transfer(transfer_id: uuid.UUID, x_admin_token: str | None = Header(default=None)):
+    require_admin(x_admin_token)
     return get_transfer_with_receipt(transfer_id)
 
 
 @app.get("/ledger/{transfer_id}")
-def read_ledger(transfer_id: uuid.UUID):
+def read_ledger(transfer_id: uuid.UUID, x_admin_token: str | None = Header(default=None)):
+    require_admin(x_admin_token)
     with connect() as conn, conn.cursor() as cur:
         cur.execute(
             "SELECT * FROM ledger_entries "
@@ -470,7 +473,8 @@ async def upload_file(
 
 
 @app.get("/files")
-def list_files():
+def list_files(x_admin_token: str | None = Header(default=None)):
+    require_admin(x_admin_token)
     with connect() as conn, conn.cursor() as cur:
         cur.execute(
             "SELECT * FROM files "
@@ -485,7 +489,8 @@ def list_files():
 
 
 @app.get("/files/{file_id}")
-def file_details(file_id: uuid.UUID):
+def file_details(file_id: uuid.UUID, x_admin_token: str | None = Header(default=None)):
+    require_admin(x_admin_token)
     with connect() as conn, conn.cursor() as cur:
         cur.execute(
             "SELECT * FROM files "
@@ -519,8 +524,10 @@ def file_details(file_id: uuid.UUID):
 @app.get("/files/{file_id}/download/{copy_kind}")
 def download_file(
     file_id: uuid.UUID,
-    copy_kind: str
+    copy_kind: str,
+    x_admin_token: str | None = Header(default=None),
 ):
+    require_admin(x_admin_token)
     if copy_kind not in {
         "original",
         "backup",
