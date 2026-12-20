@@ -1,0 +1,1 @@
+PASS: Recovered backup is identical to original

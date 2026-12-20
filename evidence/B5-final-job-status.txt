@@ -1,0 +1,5 @@
+  status  | count 
+----------+-------
+ VERIFIED |   228
+(1 row)
+

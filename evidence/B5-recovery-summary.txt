@@ -1,0 +1,57 @@
+B5 - Worker Crash and Automatic Recovery
+Date: 2026-12-20
+Student: Kushtekova Botagoz
+RUN_ID: CWFB-Botagoz-RUN01
+
+Initial verified jobs: 227
+Initial unfinished jobs: 0
+
+Experimental configuration:
+Worker 1 processing delay: 60 seconds
+Lease duration: 15 seconds
+Worker 2 temporarily stopped
+
+File ID:
+08cc6777-5c95-4e0c-a4a8-99320cdd8947
+
+Before crash:
+Status: RUNNING
+Worker: worker-1
+Attempts: 1
+
+After recovery:
+Status: VERIFIED
+Worker: worker-2
+Attempts: 2
+File status: BACKED_UP
+
+Lease expiration (UTC):
+2026-12-20 09:59:23.573361
+
+Backup verification (UTC):
+2026-12-20 09:59:46.098
+
+SHA-256:
+05e3334df9766e162b8a2d7443bc5c17b52af9f88a73351d2766edd8987112d1
+
+Checksum comparison: PASS
+Byte-by-byte comparison: PASS
+
+Final verified jobs: 228
+Final unfinished jobs: 0
+Both workers running: YES
+Normal processing delay restored: 0 seconds
+API health: HTTP 200 OK
+
+Conclusion:
+Worker 2 successfully recovered the unfinished
+backup job after Worker 1 was interrupted.
+The expired lease allowed the job to be claimed
+again. The attempt counter increased from 1 to 2.
+The recovered backup was identical to the original.
+
+Limitation:
+Worker 2 was manually restarted during the experiment.
+Job reclamation and backup completion were automatic.
+
+RESULT: PASS

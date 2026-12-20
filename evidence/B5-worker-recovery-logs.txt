@@ -1,0 +1,1 @@
+backup-worker-2-1  | 2026-12-20 09:59:46,098 INFO backup verified file=08cc6777-5c95-4e0c-a4a8-99320cdd8947 attempts=2
