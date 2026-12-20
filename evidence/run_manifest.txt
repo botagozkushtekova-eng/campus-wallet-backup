@@ -1,35 +1,99 @@
 Student name / student ID: Kushtekova Botagoz / s23070225
 RUN_ID: CWFB-Botagoz-RUN01
 Git repository: campus-wallet-backup
-Final commit hash: 352ff4b65afb821e05fddbb78d470318c30ecc62
+Latest experiment commit: 874158f030511db0e8222907941693adac50ec95
+Final release commit: See Git tag final-release
 
 Endterm tag: endterm
+Final release tag: final-release
 
-Host machine (OS, CPU, RAM): Kali Linux VM in UTM on Mac
-Docker / Docker Compose version: Docker version 28.5.2+dfsg4, build 9cc6dea35e9a963f281434761c656fba4ac43aed/
-Docker Compose version 2.40.3-3
-MinIO endpoint (local run: http://localhost:9000): http://localhost:9000
-S3 bucket name: cwfb-botagoz-run01
+HOST ENVIRONMENT
+Host machine: Kali Linux VM in UTM on Mac
+Architecture: aarch64
+CPU count: 8
+RAM: 7.7Gi
+Docker: Docker version 28.5.2+dfsg4, build 9cc6dea35e9a963f281434761c656fba4ac43aed
+Docker Compose: Docker Compose version 2.40.3-3
+Manifest generation time: Sun Dec 20 04:38:56 AM EST 2026
 
-Test start/end time with timezone: 08 Dec 2026, Asia/Almaty
-Integration test result: 1 passed
-Worker-recovery test result: Not required for endterm
-DB-node failure test result: Not required for endterm
-Load-test result summary: Not required for endterm
+DEPLOYMENT CONFIGURATION
+Docker Compose project: campus-wallet-backup
+Deployment profile: cluster
+YugabyteDB nodes: 3
+MinIO endpoint: http://localhost:9000
+S3 bucket: cwfb-botagoz-run01
 
-Known limitations:
-- Single-host deployment
-- One YugabyteDB node used for endterm scope
-- One backup worker used for endterm scope
+EXPERIMENT RESULTS
 
-Local deployment record:
-Docker Compose project name: campus-wallet-backup
-Deployment smoke-test results:
-- Health: PASS
-- File upload: PASS
-- Backup verification: PASS
-- Original loss simulation: PASS
-- Restore: PASS
-- SHA-256 comparison: PASS
+Integration tests:
+- 6 passed
+- 0 failed
 
-Redeploy result: Not tested for endterm
+Database failure and recovery:
+- Quorum failure and recovery tested
+- Database service recovered
+
+Redeployment and persistence:
+- Clean Git checkout: PASS
+- Container recreation: PASS
+- Persistent volumes preserved: PASS
+- Account count preserved: 19
+- Total balance preserved: 5530.00
+- Receipt retrieval after recreation: PASS
+
+Performance testing:
+- Transfer amount: 1.00
+- Requests per experiment: 50
+- Unique idempotency keys used
+
+Concurrency 1:
+- Execution time: 31.76 seconds
+- Throughput: 1.57 requests/second
+- Median latency: 570.85 ms
+- P95 latency: 1134.36 ms
+- Errors: 0
+
+Concurrency 5:
+- Execution time: 9.49 seconds
+- Throughput: 5.27 requests/second
+- Median latency: 863.04 ms
+- P95 latency: 1399.12 ms
+- Errors: 0
+
+Concurrency 10:
+- Execution time: 14.72 seconds
+- Throughput: 3.40 requests/second
+- Median latency: 2213.86 ms
+- P95 latency: 5896.00 ms
+- Errors: 0
+
+FINAL CONSISTENCY CHECKS
+- Total successful HTTP requests: 150
+- HTTP success rate: 100%
+- Sender initial balance: 925.00
+- Sender final balance: 775.00
+- Receiver initial balance: 175.00
+- Receiver final balance: 325.00
+- Total accounts: 19
+- Total system balance: 5530.00
+- Inconsistent ledger transfers: 0
+- Negative account balances: 0
+- Final API health: HTTP 200 OK
+
+KNOWN LIMITATIONS
+- Single-host virtualized deployment
+- Database nodes share the same physical host
+- Limited performance test sample size
+- One measured run per concurrency level
+- Higher latency at 10 concurrent clients
+- Exact performance bottleneck not isolated
+- No production-scale disaster recovery validation
+
+CONCLUSION
+The system demonstrated successful wallet transactions,
+receipt backup and recovery, database failure recovery,
+persistent storage and financial consistency under
+the tested workload.
+
+The highest measured throughput was achieved with
+5 concurrent clients at 5.27 requests per second.

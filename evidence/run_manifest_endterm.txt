@@ -1,0 +1,35 @@
+Student name / student ID: Kushtekova Botagoz / s23070225
+RUN_ID: CWFB-Botagoz-RUN01
+Git repository: campus-wallet-backup
+Final commit hash: 352ff4b65afb821e05fddbb78d470318c30ecc62
+
+Endterm tag: endterm
+
+Host machine (OS, CPU, RAM): Kali Linux VM in UTM on Mac
+Docker / Docker Compose version: Docker version 28.5.2+dfsg4, build 9cc6dea35e9a963f281434761c656fba4ac43aed/
+Docker Compose version 2.40.3-3
+MinIO endpoint (local run: http://localhost:9000): http://localhost:9000
+S3 bucket name: cwfb-botagoz-run01
+
+Test start/end time with timezone: 08 Dec 2026, Asia/Almaty
+Integration test result: 1 passed
+Worker-recovery test result: Not required for endterm
+DB-node failure test result: Not required for endterm
+Load-test result summary: Not required for endterm
+
+Known limitations:
+- Single-host deployment
+- One YugabyteDB node used for endterm scope
+- One backup worker used for endterm scope
+
+Local deployment record:
+Docker Compose project name: campus-wallet-backup
+Deployment smoke-test results:
+- Health: PASS
+- File upload: PASS
+- Backup verification: PASS
+- Original loss simulation: PASS
+- Restore: PASS
+- SHA-256 comparison: PASS
+
+Redeploy result: Not tested for endterm
