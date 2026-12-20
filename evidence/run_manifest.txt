@@ -158,3 +158,44 @@ Final release commit:
 Resolve the Git tag final-release.
 
 Detailed evidence is available in the evidence directory.
+
+FINAL UPGRADED RELEASE VALIDATION
+Date: 2026-12-20
+RUN_ID: CWFB-Botagoz-RUN01
+
+Automated tests: 35 passed, 0 failed
+Dependency deprecation warnings: 2
+System integrity auditor: 12/12 passed
+Concurrent overdraft experiment: PASS
+Final release validation: PASS
+
+Latest validation snapshot:
+- Database nodes: 3
+- Wallet accounts: 66
+- Total wallet balance: 15120.00
+- Verified backup jobs: 269
+- Negative balances: 0
+- Double-entry inconsistencies: 0
+- Duplicate idempotency keys: 0
+- Receipt completeness violations: 0
+- Sample backup checksum matches: 5/5
+
+Additional improvements:
+- Conflicting idempotency payload protection
+- API authorization hardening
+- Worker concurrency and lease protection
+- Extended automated regression tests
+- Automated system integrity auditor
+- Live operations dashboard
+- Automated release validation
+
+The latest validation snapshot includes additional
+test accounts and transactions. Historical B5, B8
+and B9 experiment results remain unchanged.
+
+Submission tag: final
+Resolve the submission commit using:
+git rev-parse 'final^{commit}'
+
+The final-release tag preserves the original
+verified implementation before the upgrades.
